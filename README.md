@@ -7,6 +7,7 @@ Ele consome dados ao vivo da API CoinGecko e exibe:
 - 📊 Gráfico dinâmico atualizado automaticamente
 - 🚀 Interface moderna e responsiva com Bootstrap
 - 🌐 Consumo de API utilizando HTTParty
+  
 ![Analise_Financeira Banner](assets/images/analise_financeira.png)
 
 ---
