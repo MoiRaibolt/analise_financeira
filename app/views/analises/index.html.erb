@@ -1,0 +1,78 @@
+<div class="container mt-5 text-center">
+  <h1 class="mb-4">📈 Análise Financeira em Tempo Real</h1>
+
+  <div class="row">
+    <div class="col-md-6">
+      <div class="card p-4 shadow">
+        <h4>💰 Bitcoin</h4>
+        <p>USD: <span id="btc_usd"><%= @dados[:bitcoin_usd] %></span></p>
+        <p>BRL: <span id="btc_brl"><%= @dados[:bitcoin_brl] %></span></p>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card p-4 shadow">
+        <h4>🪙 Ethereum</h4>
+        <p>USD: <span id="eth_usd"><%= @dados[:ethereum_usd] %></span></p>
+        <p>BRL: <span id="eth_brl"><%= @dados[:ethereum_brl] %></span></p>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="grafico" class="mt-5"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const ctx = document.getElementById('grafico');
+  const grafico = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: [],
+      datasets: [
+        {
+          label: 'Bitcoin (USD)',
+          borderColor: '#f7931a',
+          backgroundColor: 'rgba(247,147,26,0.2)',
+          data: [],
+          borderWidth: 2
+        },
+        {
+          label: 'Ethereum (USD)',
+          borderColor: '#3c3c3d',
+          backgroundColor: 'rgba(60,60,61,0.2)',
+          data: [],
+          borderWidth: 2
+        }
+      ]
+    },
+    options: {
+      scales: { y: { beginAtZero: false } }
+    }
+  });
+
+  async function atualizar() {
+    const resp = await fetch('/atualizar_dados');
+    const dados = await resp.json();
+
+    document.getElementById('btc_usd').textContent = dados.bitcoin_usd;
+    document.getElementById('btc_brl').textContent = dados.bitcoin_brl;
+    document.getElementById('eth_usd').textContent = dados.ethereum_usd;
+    document.getElementById('eth_brl').textContent = dados.ethereum_brl;
+
+    grafico.data.labels.push(new Date().toLocaleTimeString());
+    grafico.data.datasets[0].data.push(dados.bitcoin_usd);
+    grafico.data.datasets[1].data.push(dados.ethereum_usd);
+
+    if (grafico.data.labels.length > 10) {
+      grafico.data.labels.shift();
+      grafico.data.datasets[0].data.shift();
+      grafico.data.datasets[1].data.shift();
+    }
+
+    grafico.update();
+  }
+
+  setInterval(atualizar, 5000);
+</script>
+
