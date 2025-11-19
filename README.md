@@ -103,4 +103,5 @@ Este projeto está licenciado sob a MIT License.
 Moisés Raibolt
 Estudante de Análise e Desenvolvimento de Sistemas
 GitHub: https://github.com/seu-usuario
-LinkedIn: www.linkedin.com/in/moisesraibolt-front-end-developer
+LinkedIn: www.linkedin.com/in/moisesraibolt-dev
+
